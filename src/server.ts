@@ -109,12 +109,11 @@ export class DocumentationServer {
   private isLocal: boolean = ENV.isLocal;
 
   constructor() {
-    this.init()
-      .then(() => this.run())
-      .catch(console.error);
+    // Don't call init and run in constructor
+    // They will be called explicitly from index.ts
   }
 
-  private async init() {
+  async init() {
     // Use environment settings
     this.isLocal = ENV.isLocal;
     const serverName = this.isLocal ? 'local-mcp-codex-keeper' : 'aindreyway-mcp-codex-keeper';

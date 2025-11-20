@@ -63,7 +63,15 @@ checkDependencies();
 // Start server
 const server = new DocumentationServer();
 
-server.run().catch(error => {
-  console.error('[Fatal Error] Failed to start server:', error);
-  process.exit(1);
-});
+// Initialize and run server
+async function startServer() {
+  try {
+    await server.init();
+    await server.run();
+  } catch (error) {
+    console.error('[Fatal Error] Failed to start server:', error);
+    process.exit(1);
+  }
+}
+
+startServer();
